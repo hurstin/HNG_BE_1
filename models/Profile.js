@@ -38,6 +38,7 @@ const Profile = sequelize.define('Profile', {
   }
 }, {
   tableName: 'profiles',
+  schema: 'my_schema',
   timestamps: false,
 });
 

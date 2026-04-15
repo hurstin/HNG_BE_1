@@ -13,7 +13,12 @@ dotenv.config({ path: './config.env' });
 const app = express();
 
 // Sync database
-sequelize.sync().then(() => {
+sequelize.showAllSchemas().then(async (schemas) => {
+  if (!schemas.includes('my_schema')) {
+    await sequelize.createSchema('my_schema');
+  }
+  return sequelize.sync();
+}).then(() => {
   console.log('Database synced');
 }).catch(err => {
   console.error('Failed to sync database:', err);

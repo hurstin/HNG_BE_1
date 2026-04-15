@@ -1,14 +1,14 @@
 import { Sequelize } from 'sequelize';
-import sqlite3 from '@vscode/sqlite3';
 
-const sequelize = new Sequelize({
-  dialect: 'sqlite',
-  dialectModule: sqlite3,
-  storage: './database.sqlite',
-  logging: false,
-  define: {
-    timestamps: false,
-  }
+const sequelize = new Sequelize('postgresql://syppczaqswupgfpzrsgg:pbgftwongmyvznfzbwxhroxyzbucdy@9qasp5v56q8ckkf5dc.leapcellpool.com:6438/audxmpyaabgzjxpwqfsq?schema=myschema', {
+  dialect: 'postgres',
+  dialectOptions: {
+    ssl: {
+      require: true,
+      rejectUnauthorized: false
+    }
+  },
+  logging: false
 });
 
 export default sequelize;
